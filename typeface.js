@@ -108,7 +108,7 @@ export const HTML = `
         <button type="button" class="tf-reset">The mark's</button>
       </div>
       <p class="tf-sample" contenteditable="true" spellcheck="false" aria-label="Type to try the typeface">Immersive experience studio</p>
-      <div class="tf-alts"><p>Its letters<span>RKVXY</span></p><p>Stylistic set 1<span class="ss01">RKVXY</span></p><p>The font, its Glyphs file, its sources<a href="/typeface/SMASH-VF.ttf" download>Font (TTF)</a> <a href="/typeface/SMASH.glyphs" download>Glyphs file</a> <a href="/typeface/SMASH-sources.zip" download>Sources (UFO)</a></p></div>
+      <div class="tf-alts"><p>Its letters<span>RKVXY</span></p><p>Stylistic set 1<span class="ss01">RKVXY</span></p><p>The font, its Glyphs file, its sources<a href="https://smash.studio/typeface/SMASH-VF.ttf" download>Font (TTF)</a> <a href="https://smash.studio/typeface/SMASH.glyphs" download>Glyphs file</a> <a href="https://smash.studio/typeface/SMASH-sources.zip" download>Sources (UFO)</a></p></div>
     </div>
     <div class="ty-row">
       ${fig(sheet({

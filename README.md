@@ -1,4 +1,25 @@
-# /identity/: the wordmark and the logo
+# SMASH identity
+
+The SMASH identity: the marks, the live mark, the SMASH typeface's section, the sequence, the type, the colour and
+the kit, at [identity.smash.studio](https://identity.smash.studio) (GitHub Pages from this repo's root, `main`; a
+push deploys it). It moved here from the site's repo, [smash.studio](https://github.com/jonasjohansson/smash.studio),
+on 2026-12-06 (Jonas); the site's `/identity/` addresses send visitors here.
+
+What it shares with the site it loads from [smash.studio](https://smash.studio), so there is one of each: the mark's
+code (`/js/mark.js`), the password lock (`/js/lock.js`), the fonts (`/fonts/`), the SMASH typeface (`/typeface/`) and
+the logo (`/brand/smash-logo.svg`). The site's pages send them with `Access-Control-Allow-Origin: *`, so modules and
+fonts load from here. A change to one of them is made in the site's repo and reaches this page once the site deploys.
+
+- The page: `index.html` and the modules beside it, at the root. `deck.html` the deck, `sequence/` the sequence's
+  own page (`/sequence/`).
+- `files/`: the identity as files: the marks exported for Illustrator, the typography samples, the kit's cards,
+  the references, and `brief.md` (what the mark says, how a version is judged).
+- `scripts/`: what makes those files (Python with Playwright, and Blender for the renders). `identity-serve.py`
+  serves this repo on port 8765 (`npm run serve`); the rest start it when they need it. The two that read the
+  site's own files (`identity-metal.py`, `identity-stencil.mjs`) find its repo beside this one.
+- `test/`: `npm test`.
+
+## The page
 
 A page for the SMASH identity, in black and white: each section is its name and its marks, with
 no copy and no number (2026-10-01), in Neue Montreal (the site's own): a section's title small.
@@ -31,7 +52,7 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
 - `shapes.js` and `shapes/` (off the page since 2026-09-29, at Jonas's word; kept for `identity-export.py`): the kit, the mark's negative shapes that aren't letters made into chunky building blocks
   (`kit.js`), and what they build: a gallery of symbols from a seeded grammar (`grammar.js`), as blocks or cut from a
   block, patterns, and a bench to build one by hand (`editor.js`). Every piece exports as an outline SVG (`outline.js`).
-- `lab.js`: the parametric mark (`/js/mark.js`), live, in 2D or 3D (`extrude.js`), with each
+- `lab.js`: the parametric mark (the site's `/js/mark.js`), live, in 2D or 3D (`extrude.js`), with each
   letter's own measures.
 - `mapping.js`: a mapping grid for warping the mark. Folded at the very bottom, under the colour, since 2026-09-30
   (Jonas: not so important any more): one line, its module loaded only when it is opened.
@@ -64,8 +85,8 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   post, a slide, an end card). Only SMASH's own work, the projects the site lists (`smash: true`), in their own
   words. Each piece is sized in its own width (container units), so it scales as a picture. A colour switch (black
   and white, or an accent on the earth ground, as the Colour section), kept in this browser.
-  `python3 web/scripts/identity-samples.py [treatment ...]` renders every piece as a JPEG and all of them as a PDF,
-  black and white and yellow by default, in `samples/` (served at `/identity/samples/` and linked from the section;
+  `python3 scripts/identity-samples.py [treatment ...]` renders every piece as a JPEG and all of them as a PDF,
+  black and white and yellow by default, in `samples/` (served at `/samples/` and linked from the section;
   a direct link to a file skips the site's password).
 - `typeface.js` (after the live mark): SMASH's own typeface (`typeface/SMASH-VF.ttf`, the site's `/typeface/`; its Glyphs
   file and its sources as UFOs, `SMASH-sources.zip`, made from it with `glyphs2ufo`), first for very special occasions
@@ -98,8 +119,8 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   (the wordmark, 31 mm high, in the middle) and a back for each of the team (the S M, the name and email, the site),
   in black and white or an accent, as Typography's switch. Email signatures for each, a table with inline styles
   that copies as HTML; its S M is `kit/smash-sm.png`, linked from the live site (mail drops SVG).
-  `python3 web/scripts/identity-kit.py [treatment ...]` prints the cards as vector PDFs, front and back, 91 × 61 mm
-  (3 mm of bleed), into `identity/kit/`.
+  `python3 scripts/identity-kit.py [treatment ...]` prints the cards as vector PDFs, front and back, 91 × 61 mm
+  (3 mm of bleed), into `files/kit/`.
 - `directions/slant.js` (the chapter after the typeface; 2026-10-11, after CM.SUPPLY's round 4): the original with its
   curves cut, every measure a control, its presets round by round. Folded to a line since 2026-12-06, the original mark
   being decided (Jonas): its chapter is drawn the first time it is opened (`FOLDED` in `directions.js`), whole alone at
@@ -109,8 +130,8 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   stay as they are), every one with its S level (`LEVEL`: whole, no blade; Jonas did not like the S split along a
   diagonal), each card only its name (the chapter opens a preset level with `?s=level`). One colour switch for them all, from the palette: Ink,
   Paper, Earth (the type on the brown ground) or a hyper colour on the ground, and Flip; kept in this browser.
-- `directions/struck.js` (off the page since 2026-09-30, at Jonas's word; kept, with its export in `identity/01-struck/`): the mark with its slots leaning.
-- `sequence/`: a page of its own (`/identity/sequence/`), and a section on this page: the logo, square, taken down
+- `directions/struck.js` (off the page since 2026-09-30, at Jonas's word; kept, with its export in `files/01-struck/`): the mark with its slots leaning.
+- `sequence/`: a page of its own (`/sequence/`), and a section on this page: the logo, square, taken down
   one move at a time to the modular mark, the S M, the S, the ! (the S's stem over its corner square) and that square
   (the module); then, that square being the logo's block seen close, the logo writes itself back through it as its
   slots open, left to right. Eight bars at 120 a minute; every move lands its hit on a sixteenth, with its own easing
@@ -124,14 +145,14 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   landing on it, a settle a touch past its mark and back (0.28 s), and a smear through the fast frames (8 to 32 moments across a fortieth of a second, added up, a
   blur joining the fastest); a beat with nothing to change holds still. `pulse.js` exports what `engine.js` does, so
   the player and the MP4 take either one; there `?at=` holds a beat (0–31). On this page, the section's Pulse button
-  swaps between the two (and its Full screen link follows). Tests: `npm test` in `web/`.
+  swaps between the two (and its Full screen link follows). Tests: `npm test`.
 - MP4s (`video.js`): the chapters' motions and the sequence each have a download button (MP4) that makes one loop of
   it right there: 1600 × 1200 for Dribbble, shift-click for 1920 × 1080, alt-click for 1080 × 1080, or `?size=WxH`;
   the sequence in the version and colours on screen, with its sound. Every frame is drawn at its time (not recorded
   off the screen), H.264 at a constant quality through WebCodecs, the sound rendered offline, folded so it loops
   without a seam and placed to the sample, mp4-muxer.
 - `deck.html`: the same modules as 1920 × 1080 slides, for a PDF
-  (`python3 web/scripts/identity-pdf.py`).
+  (`python3 scripts/identity-pdf.py`).
 
 The module contract: a chapter exports `info`, plus `wordmark`, `symbol`, `lockup` and `favicon`
 (SVG strings in `currentColor`, plain vector), and `motion(el)`, which returns a timeline whose
@@ -139,20 +160,4 @@ The module contract: a chapter exports `info`, plus `wordmark`, `symbol`, `locku
 `duration` is its loop in seconds. A tool exports its HTML and `mount(section, { panel, settings })`,
 which returns `{ ready, pause, resume, destroy, snapshot }`.
 
-Licensed fonts are kept out of git (`web/.gitignore`).
-
-## /identity-cm/: CM.SUPPLY's wordmark, with a capital A
-
-A page of its own (`web/src/identity-cm/`, 2026-10-22): CM.SUPPLY's round 4 wordmark drawn as code, measured off
-their tall PNG (it lays over it to within a pixel, Theirs over), with a capital A in their a's place and a bridge
-for the S and the H (Jonas: "we want the bridge for the s and the H"; their S's slot runs through and their H is
-two bars, both a switch away). `geometry.js` draws it from its measures (`CM`: the block 541, stems 139, slots 36,
-every cut at one slope, the outer corners long; their a too, as a switch). A lower block is the tall one chopped
-(Jonas: "the part of the S is removed top and bottom", "that chop goes across the S and M"): two strips out across
-every letter, just above and below the S's middle, nothing scaled; their short wordmark (a screenshot of their
-Figma, `identity/references/cm-supply-2026-10-08/logo-short-bridged-screenshot.png`) is the tall one chopped to
-217 so, its S and H bridged, the H's bar theirs (level on top, a slot cut under it). `cm.js` is the page: its
-controls and three presets (SMASH bridged, CM.SUPPLY's tall, CM.SUPPLY's short), then the wordmark drawn out,
-tall, chopped to 420, 320 and 217, the S M and the S alone chopped with their lockups, and the bridges each way.
-Theirs over lays their tall PNG on the tall one and their short one on the 217. Each mark downloads as an SVG;
-the settings live in the address. Tests: `test/cm.test.js`.
+Licensed fonts are kept out of git (`.gitignore`: `directions/*/fonts/`).

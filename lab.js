@@ -3,7 +3,7 @@
 // the letters' crossbars can move, each a beat after the last. 2D, or 3D
 // (extrude.js). No pictures and no glass: the focus round is the mark itself.
 
-import { DEFAULTS, LETTERS, LETTER_KEYS, buildMark, markShape, paintMark } from '/js/mark.js?v=letters';
+import { DEFAULTS, LETTERS, LETTER_KEYS, buildMark, markShape, paintMark } from 'https://smash.studio/js/mark.js?v=letters';
 import { EXTRUDE_DEFAULTS } from './extrude-defaults.js';
 
 const STORE = 'smash-identity-lab-bw';

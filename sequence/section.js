@@ -20,7 +20,7 @@ export const HTML = `
         <button type="button" class="invert" aria-label="Black on white, or white on black">Invert</button>
         <button type="button" class="download" title="${SIZES_HINT}">MP4</button>
         <button type="button" class="pulse" aria-pressed="false" title="The version on the pulse: a hit on the beat each time the mark changes">Pulse</button>
-        <a class="open" href="/identity/sequence/">Full screen</a>
+        <a class="open" href="/sequence/">Full screen</a>
       </figcaption>
     </figure>
   </section>`;
@@ -59,7 +59,7 @@ export function mount(section) {
     start(on ? await import('./pulse.js') : undefined);
     pulse.setAttribute('aria-pressed', String(on));
     pulse.toggleAttribute('data-on', on);
-    open.href = `/identity/sequence/${on ? '?pulse' : ''}`;
+    open.href = `/sequence/${on ? '?pulse' : ''}`;
   });
   return {
     ready: Promise.resolve(),

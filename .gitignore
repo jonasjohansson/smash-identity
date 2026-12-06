@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+.claude/
+.shots/
+node_modules/
+directions/*/fonts/

@@ -22,7 +22,7 @@
 //   steeper than 10.5 degrees.
 // k = 0 is today's mark; k = 1 is the logo. Nothing is cut: no cracks.
 
-import { UNITS, DEFAULTS } from '/js/mark.js';
+import { UNITS, DEFAULTS } from 'https://smash.studio/js/mark.js';
 
 export const W = UNITS.w; // 550
 export const H = UNITS.h; // 471

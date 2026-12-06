@@ -398,7 +398,7 @@ export function mount(section, { panel = true, settings = null } = {}) {
 
   const ready = (async () => {
     const [text, sm] = await Promise.all([
-      fetch(new URL('/brand/smash-logo.svg', location.href)).then((res) => {
+      fetch('https://smash.studio/brand/smash-logo.svg').then((res) => {
         if (!res.ok) throw new Error(`the mark did not load (${res.status})`);
         return res.text();
       }),

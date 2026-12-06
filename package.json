@@ -1,0 +1,9 @@
+{
+  "name": "smash-identity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 scripts/identity-serve.py",
+    "test": "node --test test/*.test.js"
+  }
+}

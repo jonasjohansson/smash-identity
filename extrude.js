@@ -151,7 +151,7 @@ export function createExtruded(el, initial = {}) {
   let builtDepth = -1;
   let shapes = null;
 
-  const ready = fetch(new URL('/brand/smash-logo.svg', location.href)).then((r) => r.text()).then((text) => {
+  const ready = fetch('https://smash.studio/brand/smash-logo.svg').then((r) => r.text()).then((text) => {
     const d = text.match(/<path[^>]*\sd="([^"]+)"/)[1];
     const vb = text.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
     const [W, H] = [parseFloat(vb[1]), parseFloat(vb[2])];
