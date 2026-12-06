@@ -4,9 +4,7 @@ The marks from the identity page (this repo's root), exported for Illustrator, i
 
 - `00-original/`: the mark, the S M symbol, the favicons, the lockups (set in Neue Montreal, the site's own)
   and the motion. On the grid of 4 (2026-09-30): the block 552 × 472, bars 32, slots 20, a pitch 52, the S M
-  240 × 136, every coordinate a whole number. `modular/` holds the modular mark; `shapes/` the building blocks (`kit/`), the symbols
-  built from them (`symbols/`, with all of them on one sheet) and the patterns' seamless tiles (`patterns/`).
-- `01-struck/`: Struck's lean (off the page since 2026-09-30; kept).
+  240 × 136, every coordinate a whole number. `modular/` holds the modular mark.
 - `brief.md`: what the mark says, and how a version of it is judged (2026-10-13, after the Slant exploration; the
   original stays as it is).
 

@@ -5,8 +5,7 @@
 
 Writes .shots/<slug>/: the chapter at 1440 and 390 wide, every
 still on its own, the favicons blown up 8x (pixels kept square), six motion
-frames (t 0, 0.2 … 1), the application, and the direction's four deck slides
-(skipped with --quick). Prints the console errors and page errors it saw.
+frames (t 0, 0.2 … 1) and the application. Prints the console errors and page errors it saw.
 Starts a static server on this repo at port 8765 if none is running.
 """
 
@@ -149,16 +148,6 @@ def shoot(slug, quick=False, out=None):
         page.screenshot(path=out / 'chapter-390.png', full_page=True)
         page.close()
 
-        # The deck's four slides for this direction.
-        if not quick:
-            page = b.new_page(viewport={'width': 1968, 'height': 1128}, device_scale_factor=1)
-            watch(page, log)
-            page.goto(f'{BASE}/deck.html?d={slug}', wait_until='networkidle')
-            page.wait_for_function('document.documentElement.dataset.ready === "1"', timeout=60000)
-            page.wait_for_timeout(300)
-            for i in range(page.locator('.slide').count()):
-                page.locator('.slide').nth(i).screenshot(path=out / f'deck-{i + 1}.png')
-            page.close()
         b.close()
 
     print(f'wrote {len(list(out.glob("*.png")))} pictures to {out}')

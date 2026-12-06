@@ -302,8 +302,7 @@ function live(d, section) {
 /**
  * The original, live: tools after chapter 00, each its own module with its
  * own panel. lab.js is the landing's v2 (glass, flat, 3D); mapping.js warps
- * the mark through mapping points; sculpture.js is the mark as an object whose
- * side, or shadow, is something else; one marked last (the sequence) comes
+ * the mark through mapping points; one marked last (the sequence) comes
  * after every chapter instead. ?d=<id> shows one alone.
  * Each is mounted once (one WebGL context) and paused while off screen, and
  * loaded on its own, so a failure leaves the rest of the page standing.
@@ -326,8 +325,6 @@ const EXTRAS = [
   { id: 'kit', name: 'Kit', last: true, load: async () => { const m = await import('./kit.js'); return { html: m.HTML, mount: m.mount }; } },
   // Folded, under the colour (Jonas, 2026-09-30: not so important any more): a line, loaded when opened.
   { id: 'mapping', name: 'Mapping', last: true, folded: true, load: async () => { const m = await import('./mapping.js'); return { html: m.HTML, mount: m.mount }; } },
-  // Hidden since 2026-10-14 (Jonas): off the page and its bar, still there alone at ?d=sculpture.
-  { id: 'sculpture', name: 'Sculpture', last: true, hidden: true, load: async () => { const m = await import('./sculpture.js'); return { html: m.HTML, mount: m.mount }; } },
   // Slant's best presets, in the palette's colours: a section of its own at the bottom of the page (Jonas, 2026-10-14);
   // folded with Slant since the original mark was decided (Jonas, 2026-12-06).
   { id: 'slant-best', name: 'Slant, best of', last: true, folded: true, load: async () => { const m = await import('./slant-best.js'); return { html: m.HTML, mount: m.mount }; } },
@@ -475,7 +472,7 @@ async function main() {
   window.__identity = {
     seek(slug, t) { const m = bySlug[slug]?.motion; m?.pause?.(); m?.seek?.(t); return !!m; },
     ready: (slug) => Promise.all([settle(bySlug[slug]?.motion), settle(bySlug[slug]?.app)]),
-    extra: (id) => extras[id] ?? null, // a mounted tool (lab, mapping, sculpture), for scripts
+    extra: (id) => extras[id] ?? null, // a mounted tool (lab, mapping), for scripts
   };
   // Ratings, comments, likes: gathered as text to paste into the conversation (feedback.js).
   // Only when asked for (?feedback): once shared, it stays off the page.

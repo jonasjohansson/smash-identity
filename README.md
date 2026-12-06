@@ -10,8 +10,10 @@ code (`/js/mark.js`), the password lock (`/js/lock.js`), the fonts (`/fonts/`), 
 the logo (`/brand/smash-logo.svg`). The site's pages send them with `Access-Control-Allow-Origin: *`, so modules and
 fonts load from here. A change to one of them is made in the site's repo and reaches this page once the site deploys.
 
-- The page: `index.html` and the modules beside it, at the root. `deck.html` the deck, `sequence/` the sequence's
-  own page (`/sequence/`).
+- The page: `index.html` and the modules beside it, at the root; `sequence/` the sequence's own page
+  (`/sequence/`). Only the identity as decided (2026-12-06, Jonas: "more cleanly the latest identity"): the other
+  rounds' directions and explorations (Struck, Settled, the illusions, the shapes, the sculpture, the deck) and
+  CM.SUPPLY's material were taken out; they are in the git history. Slant and Mapping are folded until Jonas decides.
 - `files/`: the identity as files: the marks exported for Illustrator, the typography samples, the kit's cards,
   the references, and `brief.md` (what the mark says, how a version is judged).
 - `scripts/`: what makes those files (Python with Playwright, and Blender for the renders). `identity-serve.py`
@@ -49,25 +51,10 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   Every still takes `{ pixel }`, and `frame()` too.
 - `modular.js`: the modular mark. The symbol is the S M or the S alone, and it can be turned. Its grid view also shows the circles its curves are
   drawn from (each bend's, each round end's), dashed, with their centres, in the construction's pink.
-- `shapes.js` and `shapes/` (off the page since 2026-09-29, at Jonas's word; kept for `identity-export.py`): the kit, the mark's negative shapes that aren't letters made into chunky building blocks
-  (`kit.js`), and what they build: a gallery of symbols from a seeded grammar (`grammar.js`), as blocks or cut from a
-  block, patterns, and a bench to build one by hand (`editor.js`). Every piece exports as an outline SVG (`outline.js`).
 - `lab.js`: the parametric mark (the site's `/js/mark.js`), live, in 2D or 3D (`extrude.js`), with each
   letter's own measures.
 - `mapping.js`: a mapping grid for warping the mark. Folded at the very bottom, under the colour, since 2026-09-30
   (Jonas: not so important any more): one line, its module loaded only when it is opened.
-- `sculpture.js` (hidden since 2026-10-14, at Jonas's word: off the page, still at `?d=sculpture`): one object that reads SMASH from the front and
-  the S from the side.
-- `illusion.js` and `illusion/` (off the page since 2026-09-30, at Jonas's word: it didn't give anything; Field was the one he liked): the mark as op art (the logo is already stripes, so it goes the other way): fifteen
-  optical illusions, each with the mark as its figure, live, in black and white: Field (its slots run on out of it,
-  so the letters are only where the stripes stop), Phase (an illusory contour), Grain (orientation), Ouchi, Current
-  (Riley), Rings, Echo (its outline sent out again), Swell (the liquified letter), Vega (Vasarely), Moiré,
-  Scanimation (a barrier grid), Motion (only there while it moves), Depth (a random-dot stereogram), and Turing and
-  Fingerprint (reaction–diffusion grown from it). The stripes, rings, checkers and grown patterns are at the mark's own
-  weight (a stem, then a slot, a pitch apart), so the mark reads as a piece of the pattern; only moiré, scanimation,
-  motion and the stereogram stay fine, as they need to. One WebGL context draws every tile in turn (`gl.js`); the mark
-  comes in as its signed distance (`field.js`); the shaders are `techniques.js`. The bar swaps in the modular mark
-  and inverts; a click shows a tile wide; each has its MP4.
 - `type.js` (after the sequence, folded to a line since 2026-10-14, loaded when opened): the site's own type. Druk for titles, always in capitals (Jonas, 2026-10-01: "i think
   druk is great"; 2026-10-03: "go with druk"; licensed, 2026-12-06: "we have it all"), its Heavy from the trial's outlines (the finished,
   kerned drawing), what they lack from the licensed web build of Druk Heavy, Å Ä Ö from Anton ("Druk Fill" in `main.css`
@@ -105,15 +92,6 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   scale) in black and white; the
   dark steps as grounds under white; and each mark in every accent: on the ground (the original on its Dark 3 too),
   and in ground or type on the accent.
-- `directions/settled.js` and `settled/geometry.js` (hidden since 2026-10-14, at Jonas's word: off the page, still at
-  `?d=settled`; 2026-10-13; Jonas, of the slant: "not so timeless"; of the A
-  and the a: "capital A for sure"): the original mark exactly, its capital A the one letter that gives. Back: its
-  top-left corner square, or a quarter circle about its counter's top cap (r 42, half a slot and a stem), the one
-  soft corner in the word. Heel: its left foot's outer corner square, or round by a stem (32). Dip: that foot
-  settled 0 to 20 under the baseline, on the grid of 4, the right leg on the line, the notch square, a vertical step
-  where they meet. At its start it is the original; a row shows the A three ways. In pixels the round back steps
-  from its outer corner, so at 4 it stays on the grid (its square, 42, is not a whole number of 4s). Down: the letters in a column at
-  their own widths, a slot apart, a slot and the dip under the A. The symbol and the favicons are the original's.
 - `kit.js` (after the colour; Jonas, 2026-10-14, after CM.SUPPLY's mockups: "a communication kit"): what the studio
   hands out and sends, at its real size. Business cards, 85 × 55 mm, measured in their own millimetres: one front
   (the wordmark, 31 mm high, in the middle) and a back for each of the team (the S M, the name and email, the site),
@@ -130,7 +108,6 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   stay as they are), every one with its S level (`LEVEL`: whole, no blade; Jonas did not like the S split along a
   diagonal), each card only its name (the chapter opens a preset level with `?s=level`). One colour switch for them all, from the palette: Ink,
   Paper, Earth (the type on the brown ground) or a hyper colour on the ground, and Flip; kept in this browser.
-- `directions/struck.js` (off the page since 2026-09-30, at Jonas's word; kept, with its export in `files/01-struck/`): the mark with its slots leaning.
 - `sequence/`: a page of its own (`/sequence/`), and a section on this page: the logo, square, taken down
   one move at a time to the modular mark, the S M, the S, the ! (the S's stem over its corner square) and that square
   (the module); then, that square being the logo's block seen close, the logo writes itself back through it as its
@@ -151,8 +128,6 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   the sequence in the version and colours on screen, with its sound. Every frame is drawn at its time (not recorded
   off the screen), H.264 at a constant quality through WebCodecs, the sound rendered offline, folded so it loops
   without a seam and placed to the sample, mp4-muxer.
-- `deck.html`: the same modules as 1920 × 1080 slides, for a PDF
-  (`python3 scripts/identity-pdf.py`).
 
 The module contract: a chapter exports `info`, plus `wordmark`, `symbol`, `lockup` and `favicon`
 (SVG strings in `currentColor`, plain vector), and `motion(el)`, which returns a timeline whose

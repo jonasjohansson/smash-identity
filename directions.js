@@ -1,16 +1,12 @@
-// The original and the six directions, in order, and a safe way to load them: a module that
-// fails to load, or a function that throws, becomes an error on the page
-// instead of taking the page down with it.
+// The marks as chapters, in order, and a safe way to load them: a module that fails to load, or a
+// function that throws, becomes an error on the page instead of taking the page down with it.
 
-// The focus round (2026-09-28): the original and the struck lean; the struck lean came off
-// too on 2026-09-30 (Jonas). Reassembled, Impact, Cut,
-// Alignment and Crack Line were set aside; their modules stay in directions/ for the record.
-// Slant (2026-10-11): the original with its curves cut, after CM.SUPPLY's round 4.
-// Settled (2026-10-13): the original with its capital A the one letter that gives (Jonas: the
-// slant "not so timeless"; of the A and the a, "capital A for sure").
-export const SLUGS = ['original', 'slant', 'settled'];
-// Hidden (Jonas, 2026-10-14): off the page and its bar, still there alone at ?d=<slug>.
-export const HIDDEN = ['settled'];
+// The original, as decided; Slant (2026-10-11), the original with its curves cut, folded until Jonas
+// decides whether it stays. The other rounds' directions (Struck, Settled and the rest) were taken out
+// on 2026-12-06 (Jonas: "more cleanly the latest identity"); they are in the git history.
+export const SLUGS = ['original', 'slant'];
+// Hidden: off the page and its bar, still there alone at ?d=<slug>.
+export const HIDDEN = [];
 // Folded to a line, drawn only when opened (Jonas, 2026-12-06, the original mark decided): still whole alone at ?d=<slug>.
 export const FOLDED = ['slant'];
 

@@ -42,7 +42,7 @@ RISKY = {
 }
 
 GET = '''async (slug) => {
-  const m = await import(`/identity/directions/${slug}.js`);
+  const m = await import(`/directions/${slug}.js`);
   const call = (fn, arg) => { try { return typeof m[fn] === 'function' ? m[fn](arg) : null; } catch (e) { return 'ERROR ' + e.message; } };
   return {
     info: JSON.parse(JSON.stringify(m.info ?? {})),
@@ -157,7 +157,7 @@ def frames(b, slug, out):
 
 
 MODULAR = '''async () => {
-  const m = await import('/identity/modular.js');
+  const m = await import('/modular.js');
   const p = m.MODULAR_DEFAULTS;
   return {
     word: await m.outlineSVG(p, 4), sm: await m.outlineSVG(p, 1),
@@ -178,35 +178,6 @@ def modular(page, out):
     print(f'   modular: wrote {folder.relative_to(ROOT)}/')
 
 
-SHAPES = '''async () => {
-  const m = await import('/identity/shapes.js');
-  return await m.exportFiles();
-}'''
-
-
-def shapes(page, out):
-    """The Shapes section (shapes.js) as true outlines, in 00-original/shapes/: kit/ (the six pieces), symbols/
-    (the default gallery, one file each and all of them on one sheet) and patterns/ (each pattern's seamless
-    tile). Every file is one filled path, fill-rule evenodd, with a width and height. Whatever was there
-    before is cleared first."""
-    files = page.evaluate(SHAPES)
-    folder = out / 'shapes'
-    folder.mkdir(exist_ok=True)
-    for old in sorted(folder.rglob('*.svg')):
-        old.unlink()
-    for sub in sorted(folder.glob('*/'), reverse=True):
-        if sub.is_dir() and not any(sub.iterdir()):
-            sub.rmdir()
-    for name, svg in files.items():
-        path = folder / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        for needle, why in RISKY.items():
-            if needle in svg:
-                print(f'   warning: shapes/{name}: {why}')
-        path.write_text(svg)
-    print(f'   shapes: wrote {len(files)} files to {folder.relative_to(ROOT)}/')
-
-
 def main():
     slugs_js = (ROOT / 'directions.js').read_text()
     order = re.findall(r"'([a-z-]+)'", re.search(r'SLUGS = \[([^\]]*)\]', slugs_js).group(1))
@@ -224,7 +195,6 @@ def main():
                 print(f'   warning: {w}')
             if slug == 'original':
                 modular(page, out)
-                shapes(page, out)
 
         b.close()
 
