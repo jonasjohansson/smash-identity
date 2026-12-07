@@ -9,7 +9,7 @@
 @font-face { font-family: "Druk Fill"; font-weight: 400; font-display: swap; size-adjust: 86.6%; unicode-range: U+00C0-00C5, U+00C7-00CF, U+00D1-00D6, U+00D9-00DD, U+0100-017F; src: url(https://smash.studio/fonts/Anton-Regular.woff2) format("woff2"); }
 @font-face { font-family: "Season Mix"; font-weight: 400; font-display: swap; src: url(https://smash.studio/fonts/SeasonMix-Regular.woff) format("woff"); }
 @font-face { font-family: "Season Mix"; font-weight: 400; font-style: italic; font-display: swap; src: url(https://smash.studio/fonts/SeasonMix-RegularItalic.woff) format("woff"); }
-@font-face { font-family: "SMASH"; font-weight: 100 900; font-display: swap; src: url(https://smash.studio/typeface/SMASH-VF.ttf) format("truetype"); }
+@font-face { font-family: "SMASH"; font-weight: 100 900; font-display: swap; src: url(/typeface/SMASH-VF.ttf) format("truetype"); }
 
 :root {
   /* Black and white (the focus round). */

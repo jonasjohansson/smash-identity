@@ -6,8 +6,8 @@ push deploys it). It moved here from the site's repo, [smash.studio](https://git
 on 2026-12-06 (Jonas); the site's `/identity/` addresses send visitors here.
 
 What it shares with the site it loads from [smash.studio](https://smash.studio), so there is one of each: the mark's
-code (`/js/mark.js`), the password lock (`/js/lock.js`), the fonts (`/fonts/`), the SMASH typeface (`/typeface/`) and
-the logo (`/brand/smash-logo.svg`). The site's pages send them with `Access-Control-Allow-Origin: *`, so modules and
+code (`/js/mark.js`), the password lock (`/js/lock.js`), the fonts (`/fonts/`) and the logo
+(`/brand/smash-logo.svg`). The site's pages send them with `Access-Control-Allow-Origin: *`, so modules and
 fonts load from here. A change to one of them is made in the site's repo and reaches this page once the site deploys.
 
 - The page: `index.html` and the modules beside it, at the root; `sequence/` the sequence's own page
@@ -75,8 +75,13 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   `python3 scripts/identity-samples.py [treatment ...]` renders every piece as a JPEG and all of them as a PDF,
   black and white and yellow by default, in `samples/` (served at `/samples/` and linked from the section;
   a direct link to a file skips the site's password).
-- `typeface.js` (after the live mark): SMASH's own typeface (`typeface/SMASH-VF.ttf`, the site's `/typeface/`; its Glyphs
-  file and its sources as UFOs, `SMASH-sources.zip`, made from it with `glyphs2ufo`), first for very special occasions
+- `typeface/`: the SMASH typeface, made here since 2026-12-07 (it came from the site's repo with its history). Its Glyphs
+  file, `SMASH.glyphs`, is the master: 18 masters on five axes, its joins and its kerning. `python
+  scripts/typeface-build.py` (in a Python with fontmake; the script says how) builds from it the variable font,
+  `SMASH-VF.ttf`, and its sources as UFOs, `SMASH-sources.zip`, and copies the font to the site's repo beside this
+  one, which sets every project's title in it (`web/src/typeface/SMASH-VF.ttf`, at smash.studio/typeface/). Commit
+  and push both repos. `og.svg` is the face's old sharing picture, used nowhere now.
+- `typeface.js` (after the live mark): SMASH's own typeface (`typeface/`), first for very special occasions
   (Jonas, 2026-10-01), since 2026-12-06 every project's title over its picture; a section of its own: a line to set in it
   with its five axes (weight, width, crossbar, roundness, height; "The mark's" puts them back) and its switches
   (alternates, joins), the sliders tied to the live mark's both ways; its letters and its stylistic set; its specimen;
