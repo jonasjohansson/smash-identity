@@ -76,8 +76,8 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   black and white and yellow by default, in `samples/` (served at `/samples/` and linked from the section;
   a direct link to a file skips the site's password).
 - `typeface/`: the SMASH typeface, made here since 2026-12-07 (it came from the site's repo with its history). Its Glyphs
-  file, `SMASH.glyphs`, is the master: 18 masters on five axes, its joins and its kerning. `python
-  scripts/typeface-build.py` (in a Python with fontmake; the script says how) builds from it the variable font,
+  file, `SMASH.glyphs`, is the master: 18 masters on five axes, its joins and its kerning. `.venv/bin/python
+  scripts/typeface-build.py` (the script's top says how to make the `.venv`) builds from it the variable font,
   `SMASH-VF.ttf`, and its sources as UFOs, `SMASH-sources.zip`, and copies the font to the site's repo beside this
   one, which sets every project's title in it (`web/src/typeface/SMASH-VF.ttf`, at smash.studio/typeface/). Commit
   and push both repos. `og.svg` is the face's old sharing picture, used nowhere now.

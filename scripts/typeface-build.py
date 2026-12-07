@@ -10,9 +10,11 @@ From typeface/SMASH.glyphs it makes:
 and copies the font to the site's repo beside this one (web/src/typeface/SMASH-VF.ttf), where every project's
 title is set in it. Commit and push both repos: this page links all three files, the site serves the font.
 
-Needs fontmake (it brings glyphsLib and fontTools), in a Python of its own:
-  uv venv .venv && VIRTUAL_ENV=.venv uv pip install fontmake skia-pathops
+Needs fontmake (it brings glyphsLib and fontTools), numpy and uharfbuzz, in a Python of its own (.venv, git-ignored):
+  uv venv .venv && VIRTUAL_ENV=.venv uv pip install fontmake skia-pathops numpy uharfbuzz
   .venv/bin/python scripts/typeface-build.py
+Without numpy and uharfbuzz fontmake still builds, but its GPOS and GSUB come out unlike the font's (checked
+2026-12-07); with them the build matches the font to the byte, but for its date.
 """
 
 import shutil
@@ -21,8 +23,6 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
-
-from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent  # this repo
 TYPEFACE = ROOT / 'typeface'
@@ -35,6 +35,7 @@ def build_font(tmp):
     built = tmp / 'built-VF.ttf'
     subprocess.run([sys.executable, '-m', 'fontmake', '-g', str(GLYPHS), '-o', 'variable',
                     '--output-path', str(built)], cwd=tmp, check=True)
+    from fontTools.ttLib import TTFont  # here, so a Python without it hears what to install
     font = TTFont(built)
     for tag in ('vhea', 'vmtx', 'VVAR'):
         if tag in font:
@@ -61,6 +62,11 @@ def build_sources(tmp):
 
 
 def main():
+    for module in ('fontmake', 'numpy', 'uharfbuzz'):
+        try:
+            __import__(module)
+        except ImportError:
+            sys.exit(f'{module} is missing from this Python; see the top of this script.')
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         font = build_font(tmp)
